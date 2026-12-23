@@ -2,14 +2,10 @@
 
   python -m bench.consistency
 """
-import heapq
-
-import numpy as np
-
 from bench.common import Recorder
-from featurestore import FeatureStore
 from featurestore.definitions import DAY, MINUTE
-from featurestore.world import DELIVERIES, START, VIEWS, make_world
+from featurestore.replay import replay
+from featurestore.world import START, VIEWS, make_world
 
 SEEDS = range(3)
 WARM_UP, WEEK = 7, 7  # days
@@ -18,56 +14,14 @@ SETTINGS = [(0.0, 15), (0.05, 15), (0.15, 5), (0.15, 15), (0.15, 60), (0.30, 15)
 AGAINST = ["served", "known", "event_time"]
 
 
-def replay(seed: int, late_share: float, every_minutes: int) -> FeatureStore:
-    """One week in the order of the clock. Each request is one order asking for both views."""
-    world = make_world(seed, WARM_UP + WEEK, late_share=late_share)
-    store = FeatureStore()
-    for view in VIEWS:
-        store.register(view)
-    begin, end = START + WARM_UP * DAY, START + (WARM_UP + WEEK) * DAY
-    order = np.argsort(world.arrived_at, kind="stable")
-    early = order[world.arrived_at[order] < begin]
-    store.ingest(DELIVERIES, world.events(early), world.arrived_at[early])
-
-    requests = ((int(world.placed_at[i]), 0, int(i)) for i in np.flatnonzero(world.placed_at >= begin))
-    runs = ((cutoff, 1, None) for cutoff in range(begin, end, every_minutes * MINUTE))
-    waiting = list(order[(world.arrived_at[order] >= begin) & (world.arrived_at[order] < end)])
-    prepared = []
-
-    def deliver(until: int) -> None:
-        """Hand over everything that arrived before this moment."""
-        count = int(np.searchsorted(world.arrived_at[waiting], until)) if waiting else 0
-        if count:
-            store.ingest(DELIVERIES, world.events(np.array(waiting[:count])), world.arrived_at[waiting[:count]])
-            del waiting[:count]
-
-    def publish_if_done(now: int) -> None:
-        if prepared and prepared[0].cutoff + JOB_SECONDS < now:
-            finished = prepared[0].cutoff + JOB_SECONDS
-            deliver(finished)
-            for run in prepared:
-                store.online.publish(run, finished)
-            prepared.clear()
-
-    for now, kind, i in heapq.merge(requests, runs):
-        publish_if_done(now)
-        deliver(now)
-        if kind == 0:
-            store.serve(f"order-{i}", VIEWS, {"courier": world.courier[i], "kitchen": world.kitchen[i]}, now)
-        else:
-            prepared.extend(store.prepare(view, now) for view in VIEWS)
-    deliver(end)
-    store.online.advance(end)
-    return store
-
-
 def main() -> None:
     recorder = Recorder("consistency")
     rows = []
     for late_share, every in SETTINGS:
         per_seed = []
         for seed in SEEDS:
-            store = replay(seed, late_share, every)
+            world = make_world(seed, WARM_UP + WEEK, late_share=late_share)
+            store = replay(world, START + WARM_UP * DAY, START + (WARM_UP + WEEK) * DAY, every * MINUTE, JOB_SECONDS)
             checks = {a: [store.check_served(view, a) for view in VIEWS] for a in AGAINST}
             per_seed.append({"compared": sum(c.compared for c in checks["served"]),
                              "different": {a: sum(len(c.different) for c in checks[a]) for a in AGAINST},

@@ -1,15 +1,15 @@
 {
  "about": {
-  "date": "2026-12-23T22:12:17+00:00",
-  "commit": "b350d44 plus uncommitted changes",
+  "date": "2026-12-23T22:17:00+00:00",
+  "commit": "461b1b6 plus uncommitted changes",
   "machine": "Apple M4, 10 cores, Darwin 27.0.0",
   "python": "3.13.5",
   "duckdb": "2.0.1",
   "numpy": "2.5.5",
-  "seconds": 133,
+  "seconds": 145,
   "load_average_before_and_after": [
-   3.0,
-   4.9
+   3.4,
+   4.8
   ]
  },
  "data": "synthetic",

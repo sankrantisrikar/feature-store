@@ -70,7 +70,8 @@ def run_tests(bug: tuple | None) -> tuple[bool, str]:
                               capture_output=True, text=True)
         if done.returncode not in (0, 1):
             raise SystemExit(f"The tests did not run:\n{done.stdout}{done.stderr}")
-        failed = [line.split(" - ")[0].split("::")[-1] for line in done.stdout.splitlines() if line.startswith("FAILED")]
+        lines = [line for line in done.stdout.splitlines() if line.startswith("FAILED")]
+        failed = [line.split(" - ")[0].split("::")[-1] for line in lines]
         return done.returncode == 0, failed[0] if failed else ""
 
 

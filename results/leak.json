@@ -1,15 +1,15 @@
 {
  "about": {
-  "date": "2026-12-23T22:09:40+00:00",
-  "commit": "b350d44 plus uncommitted changes",
+  "date": "2026-12-23T22:14:09+00:00",
+  "commit": "461b1b6",
   "machine": "Apple M4, 10 cores, Darwin 27.0.0",
   "python": "3.13.5",
   "duckdb": "2.0.1",
   "numpy": "2.5.5",
-  "seconds": 19,
+  "seconds": 18,
   "load_average_before_and_after": [
-   3.4,
-   3.4
+   4.2,
+   3.5
   ]
  },
  "data": "synthetic",
@@ -23,7 +23,7 @@
  "run_every_minutes": 15,
  "late_events": {
   "share": 0.15,
-  "mean_delay_hours": 4.0
+  "mean_delay_hours": 4
  },
  "orders_per_world": {
   "train": 12569,
@@ -57,16 +57,16 @@
     0.6269,
     0.6474
    ],
-   "same_week": [
+   "same_orders": [
     0.6664,
     0.6597,
     0.6736
    ],
-   "gap": {
+   "inflation": {
     "difference": [
-     0.1433,
-     0.1368,
-     0.1499
+     0.1413,
+     0.1362,
+     0.1463
     ],
     "p": 1.9073486328125e-06
    },
@@ -100,18 +100,18 @@
     0.5649,
     0.5788
    ],
-   "same_week": [
+   "same_orders": [
     0.7103,
     0.7033,
     0.718
    ],
-   "gap": {
+   "inflation": {
     "difference": [
-     0.0049,
-     -0.0033,
-     0.0131
+     0.005,
+     0.004,
+     0.006
     ],
-    "p": 0.27129554748535156
+    "p": 1.9073486328125e-06
    },
    "live_minus_known": {
     "difference": [
@@ -143,18 +143,18 @@
     0.5648,
     0.5785
    ],
-   "same_week": [
+   "same_orders": [
     0.7102,
     0.7032,
     0.7179
    ],
-   "gap": {
+   "inflation": {
     "difference": [
      0.0017,
-     -0.0069,
-     0.0103
+     0.001,
+     0.0024
     ],
-    "p": 0.7184734344482422
+    "p": 0.0003910064697265625
    },
    "live_minus_known": {
     "difference": [
@@ -186,18 +186,18 @@
     0.5648,
     0.5785
    ],
-   "same_week": [
+   "same_orders": [
     0.7102,
     0.7031,
     0.7178
    ],
-   "gap": {
+   "inflation": {
     "difference": [
-     -0.0001,
-     -0.0086,
-     0.0084
+     0.0,
+     0.0,
+     0.0
     ],
-    "p": 0.9837589263916016
+    "p": 1.0
    },
    "live_minus_known": {
     "difference": [
@@ -229,18 +229,18 @@
     0.5974,
     0.618
    ],
-   "same_week": [
+   "same_orders": [
     0.6557,
     0.6487,
     0.6626
    ],
-   "gap": {
+   "inflation": {
     "difference": [
-     -0.0186,
-     -0.0305,
-     -0.0065
+     -0.0194,
+     -0.0264,
+     -0.0124
     ],
-    "p": 0.007915496826171875
+    "p": 2.86102294921875e-05
    },
    "live_minus_known": {
     "difference": [
@@ -259,35 +259,35 @@
     "live": 0.6491,
     "claimed_loss": 0.5237,
     "live_loss": 0.6409,
-    "same_week": 0.648
+    "same_orders": 0.648
    },
    "event_time": {
     "claimed": 0.6891,
     "live": 0.703,
     "claimed_loss": 0.597,
     "live_loss": 0.5742,
-    "same_week": 0.6851
+    "same_orders": 0.6851
    },
    "known": {
     "claimed": 0.6882,
     "live": 0.7031,
     "claimed_loss": 0.5982,
     "live_loss": 0.574,
-    "same_week": 0.6854
+    "same_orders": 0.6854
    },
    "served": {
     "claimed": 0.6854,
     "live": 0.7027,
     "claimed_loss": 0.5995,
     "live_loss": 0.5742,
-    "same_week": 0.6854
+    "same_orders": 0.6854
    },
    "previous_day": {
     "claimed": 0.6302,
     "live": 0.6612,
     "claimed_loss": 0.6225,
     "live_loss": 0.6052,
-    "same_week": 0.6492
+    "same_orders": 0.6492
    }
   },
   {
@@ -296,35 +296,35 @@
     "live": 0.6755,
     "claimed_loss": 0.4611,
     "live_loss": 0.6769,
-    "same_week": 0.7065
+    "same_orders": 0.7065
    },
    "event_time": {
     "claimed": 0.7558,
     "live": 0.7216,
     "claimed_loss": 0.5266,
     "live_loss": 0.5851,
-    "same_week": 0.7517
+    "same_orders": 0.7517
    },
    "known": {
     "claimed": 0.7543,
     "live": 0.7211,
     "claimed_loss": 0.5277,
     "live_loss": 0.5848,
-    "same_week": 0.7518
+    "same_orders": 0.7518
    },
    "served": {
     "claimed": 0.7518,
     "live": 0.721,
     "claimed_loss": 0.5301,
     "live_loss": 0.5847,
-    "same_week": 0.7518
+    "same_orders": 0.7518
    },
    "previous_day": {
     "claimed": 0.6747,
     "live": 0.6531,
     "claimed_loss": 0.5779,
     "live_loss": 0.667,
-    "same_week": 0.6723
+    "same_orders": 0.6723
    }
   },
   {
@@ -333,35 +333,35 @@
     "live": 0.6713,
     "claimed_loss": 0.4663,
     "live_loss": 0.6406,
-    "same_week": 0.6667
+    "same_orders": 0.6667
    },
    "event_time": {
     "claimed": 0.7258,
     "live": 0.7063,
     "claimed_loss": 0.5423,
     "live_loss": 0.5863,
-    "same_week": 0.7166
+    "same_orders": 0.7166
    },
    "known": {
     "claimed": 0.719,
     "live": 0.7066,
     "claimed_loss": 0.5472,
     "live_loss": 0.5856,
-    "same_week": 0.7166
+    "same_orders": 0.7166
    },
    "served": {
     "claimed": 0.7166,
     "live": 0.7063,
     "claimed_loss": 0.5485,
     "live_loss": 0.5857,
-    "same_week": 0.7166
+    "same_orders": 0.7166
    },
    "previous_day": {
     "claimed": 0.6431,
     "live": 0.6643,
     "claimed_loss": 0.5835,
     "live_loss": 0.609,
-    "same_week": 0.6545
+    "same_orders": 0.6545
    }
   },
   {
@@ -370,35 +370,35 @@
     "live": 0.6414,
     "claimed_loss": 0.4579,
     "live_loss": 0.6369,
-    "same_week": 0.6718
+    "same_orders": 0.6718
    },
    "event_time": {
     "claimed": 0.7125,
     "live": 0.6969,
     "claimed_loss": 0.5318,
     "live_loss": 0.5693,
-    "same_week": 0.7106
+    "same_orders": 0.7106
    },
    "known": {
     "claimed": 0.7111,
     "live": 0.6965,
     "claimed_loss": 0.5325,
     "live_loss": 0.569,
-    "same_week": 0.7101
+    "same_orders": 0.7101
    },
    "served": {
     "claimed": 0.7102,
     "live": 0.6966,
     "claimed_loss": 0.5337,
     "live_loss": 0.5689,
-    "same_week": 0.7102
+    "same_orders": 0.7102
    },
    "previous_day": {
     "claimed": 0.6096,
     "live": 0.6356,
     "claimed_loss": 0.5763,
     "live_loss": 0.5988,
-    "same_week": 0.6448
+    "same_orders": 0.6448
    }
   },
   {
@@ -407,35 +407,35 @@
     "live": 0.6761,
     "claimed_loss": 0.4824,
     "live_loss": 0.5886,
-    "same_week": 0.6911
+    "same_orders": 0.6911
    },
    "event_time": {
     "claimed": 0.7246,
     "live": 0.7158,
     "claimed_loss": 0.5515,
     "live_loss": 0.5365,
-    "same_week": 0.7197
+    "same_orders": 0.7197
    },
    "known": {
     "claimed": 0.7233,
     "live": 0.7158,
     "claimed_loss": 0.5526,
     "live_loss": 0.5364,
-    "same_week": 0.7202
+    "same_orders": 0.7202
    },
    "served": {
     "claimed": 0.7206,
     "live": 0.7161,
     "claimed_loss": 0.5543,
     "live_loss": 0.5362,
-    "same_week": 0.7206
+    "same_orders": 0.7206
    },
    "previous_day": {
     "claimed": 0.6481,
     "live": 0.6783,
     "claimed_loss": 0.5926,
     "live_loss": 0.5558,
-    "same_week": 0.6846
+    "same_orders": 0.6846
    }
   },
   {
@@ -444,35 +444,35 @@
     "live": 0.6727,
     "claimed_loss": 0.4782,
     "live_loss": 0.6134,
-    "same_week": 0.6443
+    "same_orders": 0.6443
    },
    "event_time": {
     "claimed": 0.711,
     "live": 0.7217,
     "claimed_loss": 0.5563,
     "live_loss": 0.5557,
-    "same_week": 0.7055
+    "same_orders": 0.7055
    },
    "known": {
     "claimed": 0.7059,
     "live": 0.7212,
     "claimed_loss": 0.5596,
     "live_loss": 0.5563,
-    "same_week": 0.7039
+    "same_orders": 0.7039
    },
    "served": {
     "claimed": 0.7032,
     "live": 0.7211,
     "claimed_loss": 0.5607,
     "live_loss": 0.5564,
-    "same_week": 0.7032
+    "same_orders": 0.7032
    },
    "previous_day": {
     "claimed": 0.6111,
     "live": 0.6475,
     "claimed_loss": 0.6044,
     "live_loss": 0.6114,
-    "same_week": 0.6327
+    "same_orders": 0.6327
    }
   },
   {
@@ -481,35 +481,35 @@
     "live": 0.6691,
     "claimed_loss": 0.4944,
     "live_loss": 0.6442,
-    "same_week": 0.6443
+    "same_orders": 0.6443
    },
    "event_time": {
     "claimed": 0.7004,
     "live": 0.7058,
     "claimed_loss": 0.5688,
     "live_loss": 0.5847,
-    "same_week": 0.6967
+    "same_orders": 0.6967
    },
    "known": {
     "claimed": 0.6963,
     "live": 0.7058,
     "claimed_loss": 0.571,
     "live_loss": 0.5843,
-    "same_week": 0.6964
+    "same_orders": 0.6964
    },
    "served": {
     "claimed": 0.6963,
     "live": 0.7056,
     "claimed_loss": 0.5716,
     "live_loss": 0.5844,
-    "same_week": 0.6963
+    "same_orders": 0.6963
    },
    "previous_day": {
     "claimed": 0.63,
     "live": 0.6726,
     "claimed_loss": 0.6024,
     "live_loss": 0.6041,
-    "same_week": 0.6667
+    "same_orders": 0.6667
    }
   },
   {
@@ -518,35 +518,35 @@
     "live": 0.6446,
     "claimed_loss": 0.4939,
     "live_loss": 0.6239,
-    "same_week": 0.665
+    "same_orders": 0.665
    },
    "event_time": {
     "claimed": 0.7117,
     "live": 0.6954,
     "claimed_loss": 0.5612,
     "live_loss": 0.5659,
-    "same_week": 0.7051
+    "same_orders": 0.7051
    },
    "known": {
     "claimed": 0.7099,
     "live": 0.6951,
     "claimed_loss": 0.5626,
     "live_loss": 0.5661,
-    "same_week": 0.7055
+    "same_orders": 0.7055
    },
    "served": {
     "claimed": 0.7057,
     "live": 0.6951,
     "claimed_loss": 0.5642,
     "live_loss": 0.5661,
-    "same_week": 0.7057
+    "same_orders": 0.7057
    },
    "previous_day": {
     "claimed": 0.6456,
     "live": 0.6267,
     "claimed_loss": 0.5947,
     "live_loss": 0.6037,
-    "same_week": 0.65
+    "same_orders": 0.65
    }
   },
   {
@@ -555,35 +555,35 @@
     "live": 0.6779,
     "claimed_loss": 0.5205,
     "live_loss": 0.6625,
-    "same_week": 0.6582
+    "same_orders": 0.6582
    },
    "event_time": {
     "claimed": 0.7186,
     "live": 0.7195,
     "claimed_loss": 0.5795,
     "live_loss": 0.5819,
-    "same_week": 0.7157
+    "same_orders": 0.7157
    },
    "known": {
     "claimed": 0.7152,
     "live": 0.719,
     "claimed_loss": 0.582,
     "live_loss": 0.5817,
-    "same_week": 0.715
+    "same_orders": 0.715
    },
    "served": {
     "claimed": 0.7152,
     "live": 0.7191,
     "claimed_loss": 0.582,
     "live_loss": 0.5817,
-    "same_week": 0.7152
+    "same_orders": 0.7152
    },
    "previous_day": {
     "claimed": 0.6358,
     "live": 0.6696,
     "claimed_loss": 0.6291,
     "live_loss": 0.6127,
-    "same_week": 0.6729
+    "same_orders": 0.6729
    }
   },
   {
@@ -592,35 +592,35 @@
     "live": 0.6823,
     "claimed_loss": 0.4911,
     "live_loss": 0.6187,
-    "same_week": 0.6497
+    "same_orders": 0.6497
    },
    "event_time": {
     "claimed": 0.6924,
     "live": 0.7275,
     "claimed_loss": 0.5702,
     "live_loss": 0.5625,
-    "same_week": 0.6854
+    "same_orders": 0.6854
    },
    "known": {
     "claimed": 0.6889,
     "live": 0.7275,
     "claimed_loss": 0.5714,
     "live_loss": 0.5622,
-    "same_week": 0.6846
+    "same_orders": 0.6846
    },
    "served": {
     "claimed": 0.6841,
     "live": 0.7273,
     "claimed_loss": 0.574,
     "live_loss": 0.5624,
-    "same_week": 0.6841
+    "same_orders": 0.6841
    },
    "previous_day": {
     "claimed": 0.6193,
     "live": 0.6942,
     "claimed_loss": 0.6036,
     "live_loss": 0.5832,
-    "same_week": 0.6551
+    "same_orders": 0.6551
    }
   },
   {
@@ -629,35 +629,35 @@
     "live": 0.6729,
     "claimed_loss": 0.4625,
     "live_loss": 0.6422,
-    "same_week": 0.688
+    "same_orders": 0.688
    },
    "event_time": {
     "claimed": 0.7504,
     "live": 0.7149,
     "claimed_loss": 0.5336,
     "live_loss": 0.5789,
-    "same_week": 0.745
+    "same_orders": 0.745
    },
    "known": {
     "claimed": 0.747,
     "live": 0.7141,
     "claimed_loss": 0.5366,
     "live_loss": 0.5791,
-    "same_week": 0.7441
+    "same_orders": 0.7441
    },
    "served": {
     "claimed": 0.7441,
     "live": 0.7144,
     "claimed_loss": 0.5386,
     "live_loss": 0.5789,
-    "same_week": 0.7441
+    "same_orders": 0.7441
    },
    "previous_day": {
     "claimed": 0.6498,
     "live": 0.6471,
     "claimed_loss": 0.5913,
     "live_loss": 0.6167,
-    "same_week": 0.6505
+    "same_orders": 0.6505
    }
   },
   {
@@ -666,35 +666,35 @@
     "live": 0.6686,
     "claimed_loss": 0.4911,
     "live_loss": 0.6158,
-    "same_week": 0.6768
+    "same_orders": 0.6768
    },
    "event_time": {
     "claimed": 0.7244,
     "live": 0.7184,
     "claimed_loss": 0.565,
     "live_loss": 0.5515,
-    "same_week": 0.7175
+    "same_orders": 0.7175
    },
    "known": {
     "claimed": 0.7216,
     "live": 0.7187,
     "claimed_loss": 0.567,
     "live_loss": 0.551,
-    "same_week": 0.7182
+    "same_orders": 0.7182
    },
    "served": {
     "claimed": 0.7186,
     "live": 0.7188,
     "claimed_loss": 0.569,
     "live_loss": 0.5509,
-    "same_week": 0.7186
+    "same_orders": 0.7186
    },
    "previous_day": {
     "claimed": 0.6757,
     "live": 0.663,
     "claimed_loss": 0.5946,
     "live_loss": 0.5822,
-    "same_week": 0.6855
+    "same_orders": 0.6855
    }
   },
   {
@@ -703,35 +703,35 @@
     "live": 0.6459,
     "claimed_loss": 0.4731,
     "live_loss": 0.6777,
-    "same_week": 0.6809
+    "same_orders": 0.6809
    },
    "event_time": {
     "claimed": 0.7214,
     "live": 0.692,
     "claimed_loss": 0.5514,
     "live_loss": 0.5994,
-    "same_week": 0.7195
+    "same_orders": 0.7195
    },
    "known": {
     "claimed": 0.7213,
     "live": 0.6917,
     "claimed_loss": 0.5518,
     "live_loss": 0.599,
-    "same_week": 0.7194
+    "same_orders": 0.7194
    },
    "served": {
     "claimed": 0.7192,
     "live": 0.6916,
     "claimed_loss": 0.5531,
     "live_loss": 0.5991,
-    "same_week": 0.7192
+    "same_orders": 0.7192
    },
    "previous_day": {
     "claimed": 0.6326,
     "live": 0.6333,
     "claimed_loss": 0.5972,
     "live_loss": 0.6507,
-    "same_week": 0.6548
+    "same_orders": 0.6548
    }
   },
   {
@@ -740,35 +740,35 @@
     "live": 0.6395,
     "claimed_loss": 0.5153,
     "live_loss": 0.6588,
-    "same_week": 0.6688
+    "same_orders": 0.6688
    },
    "event_time": {
     "claimed": 0.6948,
     "live": 0.6833,
     "claimed_loss": 0.5927,
     "live_loss": 0.5965,
-    "same_week": 0.6942
+    "same_orders": 0.6942
    },
    "known": {
     "claimed": 0.6941,
     "live": 0.6833,
     "claimed_loss": 0.5932,
     "live_loss": 0.5961,
-    "same_week": 0.6958
+    "same_orders": 0.6958
    },
    "served": {
     "claimed": 0.6957,
     "live": 0.6833,
     "claimed_loss": 0.5923,
     "live_loss": 0.596,
-    "same_week": 0.6957
+    "same_orders": 0.6957
    },
    "previous_day": {
     "claimed": 0.6454,
     "live": 0.6191,
     "claimed_loss": 0.6204,
     "live_loss": 0.6343,
-    "same_week": 0.6417
+    "same_orders": 0.6417
    }
   },
   {
@@ -777,35 +777,35 @@
     "live": 0.6632,
     "claimed_loss": 0.5056,
     "live_loss": 0.6081,
-    "same_week": 0.6532
+    "same_orders": 0.6532
    },
    "event_time": {
     "claimed": 0.6983,
     "live": 0.7088,
     "claimed_loss": 0.58,
     "live_loss": 0.5544,
-    "same_week": 0.6887
+    "same_orders": 0.6887
    },
    "known": {
     "claimed": 0.6914,
     "live": 0.7086,
     "claimed_loss": 0.5848,
     "live_loss": 0.5545,
-    "same_week": 0.689
+    "same_orders": 0.689
    },
    "served": {
     "claimed": 0.6892,
     "live": 0.7083,
     "claimed_loss": 0.5858,
     "live_loss": 0.5547,
-    "same_week": 0.6892
+    "same_orders": 0.6892
    },
    "previous_day": {
     "claimed": 0.6269,
     "live": 0.6346,
     "claimed_loss": 0.6141,
     "live_loss": 0.5893,
-    "same_week": 0.6293
+    "same_orders": 0.6293
    }
   },
   {
@@ -814,35 +814,35 @@
     "live": 0.6515,
     "claimed_loss": 0.4643,
     "live_loss": 0.6591,
-    "same_week": 0.6646
+    "same_orders": 0.6646
    },
    "event_time": {
     "claimed": 0.7225,
     "live": 0.6948,
     "claimed_loss": 0.5417,
     "live_loss": 0.5827,
-    "same_week": 0.716
+    "same_orders": 0.716
    },
    "known": {
     "claimed": 0.7172,
     "live": 0.6945,
     "claimed_loss": 0.545,
     "live_loss": 0.5824,
-    "same_week": 0.7158
+    "same_orders": 0.7158
    },
    "served": {
     "claimed": 0.7147,
     "live": 0.6947,
     "claimed_loss": 0.5461,
     "live_loss": 0.5821,
-    "same_week": 0.7147
+    "same_orders": 0.7147
    },
    "previous_day": {
     "claimed": 0.6205,
     "live": 0.6404,
     "claimed_loss": 0.5885,
     "live_loss": 0.608,
-    "same_week": 0.6711
+    "same_orders": 0.6711
    }
   },
   {
@@ -851,35 +851,35 @@
     "live": 0.6667,
     "claimed_loss": 0.5025,
     "live_loss": 0.6543,
-    "same_week": 0.6547
+    "same_orders": 0.6547
    },
    "event_time": {
     "claimed": 0.7031,
     "live": 0.7255,
     "claimed_loss": 0.5709,
     "live_loss": 0.5722,
-    "same_week": 0.6962
+    "same_orders": 0.6962
    },
    "known": {
     "claimed": 0.6957,
     "live": 0.7253,
     "claimed_loss": 0.5752,
     "live_loss": 0.5726,
-    "same_week": 0.6961
+    "same_orders": 0.6961
    },
    "served": {
     "claimed": 0.6964,
     "live": 0.7255,
     "claimed_loss": 0.575,
     "live_loss": 0.5724,
-    "same_week": 0.6964
+    "same_orders": 0.6964
    },
    "previous_day": {
     "claimed": 0.6233,
     "live": 0.6367,
     "claimed_loss": 0.6071,
     "live_loss": 0.6199,
-    "same_week": 0.6304
+    "same_orders": 0.6304
    }
   },
   {
@@ -888,35 +888,35 @@
     "live": 0.6677,
     "claimed_loss": 0.4843,
     "live_loss": 0.6105,
-    "same_week": 0.674
+    "same_orders": 0.674
    },
    "event_time": {
     "claimed": 0.7211,
     "live": 0.7177,
     "claimed_loss": 0.5588,
     "live_loss": 0.5509,
-    "same_week": 0.7181
+    "same_orders": 0.7181
    },
    "known": {
     "claimed": 0.7194,
     "live": 0.7174,
     "claimed_loss": 0.5599,
     "live_loss": 0.5512,
-    "same_week": 0.718
+    "same_orders": 0.718
    },
    "served": {
     "claimed": 0.718,
     "live": 0.7173,
     "claimed_loss": 0.5607,
     "live_loss": 0.5514,
-    "same_week": 0.718
+    "same_orders": 0.718
    },
    "previous_day": {
     "claimed": 0.6441,
     "live": 0.6461,
     "claimed_loss": 0.5974,
     "live_loss": 0.5884,
-    "same_week": 0.6497
+    "same_orders": 0.6497
    }
   },
   {
@@ -925,35 +925,35 @@
     "live": 0.6841,
     "claimed_loss": 0.4933,
     "live_loss": 0.6315,
-    "same_week": 0.6584
+    "same_orders": 0.6584
    },
    "event_time": {
     "claimed": 0.7145,
     "live": 0.7301,
     "claimed_loss": 0.5626,
     "live_loss": 0.5728,
-    "same_week": 0.7105
+    "same_orders": 0.7105
    },
    "known": {
     "claimed": 0.7096,
     "live": 0.7304,
     "claimed_loss": 0.565,
     "live_loss": 0.5727,
-    "same_week": 0.7106
+    "same_orders": 0.7106
    },
    "served": {
     "claimed": 0.7104,
     "live": 0.7301,
     "claimed_loss": 0.5645,
     "live_loss": 0.573,
-    "same_week": 0.7104
+    "same_orders": 0.7104
    },
    "previous_day": {
     "claimed": 0.6392,
     "live": 0.6925,
     "claimed_loss": 0.5998,
     "live_loss": 0.6072,
-    "same_week": 0.6605
+    "same_orders": 0.6605
    }
   },
   {
@@ -962,35 +962,35 @@
     "live": 0.6674,
     "claimed_loss": 0.4831,
     "live_loss": 0.6393,
-    "same_week": 0.6626
+    "same_orders": 0.6626
    },
    "event_time": {
     "claimed": 0.7143,
     "live": 0.7094,
     "claimed_loss": 0.5555,
     "live_loss": 0.5785,
-    "same_week": 0.7083
+    "same_orders": 0.7083
    },
    "known": {
     "claimed": 0.7093,
     "live": 0.7099,
     "claimed_loss": 0.5585,
     "live_loss": 0.578,
-    "same_week": 0.708
+    "same_orders": 0.708
    },
    "served": {
     "claimed": 0.7078,
     "live": 0.71,
     "claimed_loss": 0.56,
     "live_loss": 0.5779,
-    "same_week": 0.7078
+    "same_orders": 0.7078
    },
    "previous_day": {
     "claimed": 0.6194,
     "live": 0.6811,
     "claimed_loss": 0.601,
     "live_loss": 0.5981,
-    "same_week": 0.6567
+    "same_orders": 0.6567
    }
   }
  ]
