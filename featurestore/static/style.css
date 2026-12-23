@@ -165,7 +165,7 @@ summary { cursor: pointer; min-height: 32px; }
 body.guided { padding-bottom: 20rem; }
 
 @media (max-width: 860px) {
-  section { scroll-margin-top: 5rem; }
+  section, #actions li { scroll-margin-top: 5rem; }
   header, main, footer { padding-left: var(--s3); padding-right: var(--s3); }
   header { flex-wrap: wrap; gap: var(--s2); }
   .panel { padding: var(--s3); }

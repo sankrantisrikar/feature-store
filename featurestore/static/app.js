@@ -263,6 +263,7 @@ function renderLive() {
     return item;
   }));
   $("again").disabled = state.done === 0;
+  if (REPLAY) $("live-about").textContent = "A delivery turned up late, the next run published it, and two mistakes were tried. Each button shows the saved result of one step.";
   const rows = state.features.map((name, i) => {
     const [label, format] = FEATURES[name], online = state.online.values[i], known = state.known[i];
     const off = online !== known, text = (v) => v === null ? "none" : format(v);
@@ -374,7 +375,9 @@ async function showStep(number) {
   choose(now.show);
   $("guide-text").textContent = now.text();
   $("guide-title").focus({ preventScroll: true });
-  $(now.at).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  const narrow = matchMedia("(max-width: 860px)").matches; // there, only one action fits above the guide
+  const target = now.act && narrow ? $("actions").children[state.actions.indexOf(now.act)] : $(now.at);
+  target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
 function closeGuide() {
@@ -403,7 +406,7 @@ new ResizeObserver(drawChart).observe($("view"));
 during(async (current) => {
   if (REPLAY) {
     recording = await get("replay.json");
-    $("replay-notice").textContent = `Recorded replay: answers saved on ${recording.recorded_at.slice(0, 10)}. Nothing is being computed or stored on this page.`;
+    $("replay-notice").textContent = `Recorded replay of ${recording.recorded_at.slice(0, 10)}. Nothing is computed or stored here.`;
   }
   [state, results] = await Promise.all([get("api/state"), get("api/results")]);
   $("courier").replaceChildren(...state.couriers.map((name) => new Option(name, name)));
