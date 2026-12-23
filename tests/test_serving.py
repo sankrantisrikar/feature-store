@@ -148,6 +148,7 @@ def test_a_crash_while_publishing_leaves_the_old_run(tmp_path):
     assert reopened.online.read(VIEW, COURIERS, 13 * HOUR) == before
     reopened.online.db.execute("DROP TRIGGER fail")
     reopened.materialize(VIEW, 12 * HOUR + 1)
+    assert reopened.online.read(VIEW, COURIERS, 12 * HOUR + 1) == before  # the previous run is still whole
     assert reopened.online.read(VIEW, ["ana", "bo"], 13 * HOUR)[1].values[0] == 2
 
 

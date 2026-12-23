@@ -52,15 +52,30 @@ flowchart LR
 **What a wrong join costs.** One simple model per join, in 20 invented worlds. "Live" means the 14 days after training, using what the online store would have served. Mean over worlds, with a 95% interval.
 
 <!-- table:leak -->
+| Training join | AUC claimed offline | AUC on later live orders | Claim too high by |
+| --- | ---: | ---: | ---: |
+| Same-day table | 0.808 (0.803 to 0.813) | 0.664 (0.658 to 0.670) | +0.141 (+0.136 to +0.146) |
+| Event time only | 0.715 (0.708 to 0.723) | 0.710 (0.705 to 0.716) | +0.005 (+0.004 to +0.006) |
+| **Known at that moment** | 0.712 (0.705 to 0.720) | 0.710 (0.705 to 0.716) | +0.002 (+0.001 to +0.002) |
+| **As served** | 0.710 (0.703 to 0.718) | 0.710 (0.705 to 0.716) | 0.000 (0.000 to 0.000) |
+| Previous-day table | 0.636 (0.629 to 0.644) | 0.655 (0.646 to 0.664) | −0.019 (−0.026 to −0.012) |
 <!-- end -->
 
-- The same-day table claims the best score and delivers one of the worst. It does no better live than the previous day's table, which is honest but coarse.
+- The same-day table claims the best score and delivers one of the worst. Live it is barely better than the previous day's table, which is honest but coarse.
 - Ignoring arrival time inflated the claim by only 0.005 here, and that model was as good live as the honest one. The mistake is real but was cheap on this data.
 - Even *known* claims slightly too much, because the online store is up to 15 minutes old. Only *as served* claims what it gets.
 
 **Do serving and training agree?** A week was replayed through the real store, and every served value was logged and compared exactly.
 
 <!-- table:agree -->
+| Events reported late | Run every | Served values checked | Differ from *served* | Differ from *known* | Differ from *event time only* |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0% | 15 min | 25,102 | 0.0% | 52.1% | 52.3% |
+| 5% | 15 min | 25,102 | 0.0% | 51.7% | 61.7% |
+| 15% | 5 min | 25,102 | 0.0% | 26.5% | 63.3% |
+| 15% | 15 min | 25,102 | 0.0% | 50.9% | 73.3% |
+| 15% | 60 min | 25,102 | 0.0% | 81.1% | 88.2% |
+| 30% | 15 min | 25,102 | 0.0% | 49.5% | 82.2% |
 <!-- end -->
 
 The first column of differences is the promise, and it held. The second is the price of runs. The third is what a join on event time alone would have trained on. A difference can be tiny: any one of four values that is not identical counts.
@@ -68,9 +83,16 @@ The first column of differences is the promise, and it held. The second is the p
 **Speed**, on 1 million events:
 
 <!-- table:work -->
+| Work | This store | Simpler way | What that is | Faster by |
+| --- | ---: | ---: | ---: | ---: |
+| 100,000 training rows, courier view | 0.14 (0.14 to 0.14) s | 0.16 (0.16 to 0.16) s | plain SQL join | 1.2× |
+| 100,000 training rows, kitchen view | 0.40 (0.39 to 0.41) s | 1.47 (1.47 to 1.48) s | plain SQL join | 3.7× |
+| Backfill, 7 days of hourly runs | 0.36 (0.35 to 0.36) s | 0.40 (0.39 to 0.40) s | every courier at every run | 1.1× |
+| Backfill, 30 days of hourly runs | 1.11 (1.10 to 1.12) s | 1.51 (1.50 to 1.54) s | every courier at every run | 1.4× |
+| One run, 15 minutes of new events | 17 (15 to 19) ms | 30 (28 to 30) ms | every courier | 1.8× |
 <!-- end -->
 
-An online read takes about 7 µs. Computing the same features on request from an indexed table takes about 24 µs for 15 events in the window and 135 µs for 225. So at this size, storing the values ahead of time is **not needed for speed**. It pays off with busier entities or longer windows.
+An online read takes about 7 µs. Computing the same features on request from an indexed table takes about 23 µs for 15 events in the window and 134 µs for 225. So at this size, storing the values ahead of time is **not needed for speed**. It pays off with busier entities or longer windows.
 
 The timings come from a shared laptop with other work running. Methods and details: [docs/benchmarks.md](docs/benchmarks.md).
 

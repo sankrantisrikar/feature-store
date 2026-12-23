@@ -1,15 +1,15 @@
 {
  "about": {
-  "date": "2026-12-23T22:14:35+00:00",
-  "commit": "461b1b6",
+  "date": "2026-12-23T22:32:10+00:00",
+  "commit": "04a1132",
   "machine": "Apple M4, 10 cores, Darwin 27.0.0",
   "python": "3.13.5",
   "duckdb": "2.0.1",
   "numpy": "2.5.5",
   "seconds": 26,
   "load_average_before_and_after": [
-   3.5,
-   3.4
+   3.6,
+   3.6
   ]
  },
  "data": "synthetic",
@@ -17,52 +17,52 @@
  "days": 90,
  "couriers": 5000,
  "kitchens": 50,
- "load_seconds": 0.96,
+ "load_seconds": 1.02,
  "training": {
   "courier": {
    "rows": 100000,
    "seconds": {
     "this_store": {
-     "median": 0.1417,
-     "min": 0.1406,
-     "max": 0.1444,
+     "median": 0.1358,
+     "min": 0.135,
+     "max": 0.1405,
      "n": 3
     },
     "plain_join": {
-     "median": 0.1666,
-     "min": 0.1647,
-     "max": 0.1671,
+     "median": 0.1598,
+     "min": 0.1597,
+     "max": 0.1644,
      "n": 3
     }
    },
    "scan_every_event": {
     "rows": 20,
     "features": 1,
-    "seconds": 0.48,
-    "seconds_per_row": 0.024
+    "seconds": 0.47,
+    "seconds_per_row": 0.0234
    }
   },
   "kitchen": {
    "rows": 100000,
    "seconds": {
     "this_store": {
-     "median": 0.3976,
-     "min": 0.392,
-     "max": 0.4106,
+     "median": 0.3953,
+     "min": 0.3933,
+     "max": 0.4071,
      "n": 3
     },
     "plain_join": {
-     "median": 1.4562,
-     "min": 1.4561,
-     "max": 1.5021,
+     "median": 1.4723,
+     "min": 1.4713,
+     "max": 1.4777,
      "n": 3
     }
    },
    "scan_every_event": {
     "rows": 20,
     "features": 1,
-    "seconds": 0.54,
-    "seconds_per_row": 0.0269
+    "seconds": 0.52,
+    "seconds_per_row": 0.0261
    }
   }
  },
@@ -75,15 +75,15 @@
    },
    "seconds": {
     "changed_only": {
-     "median": 0.3449,
-     "min": 0.3384,
-     "max": 0.3518,
+     "median": 0.3579,
+     "min": 0.3517,
+     "max": 0.3601,
      "n": 3
     },
     "full_grid": {
-     "median": 0.3945,
-     "min": 0.3897,
-     "max": 0.3961,
+     "median": 0.3971,
+     "min": 0.3906,
+     "max": 0.3971,
      "n": 3
     }
    },
@@ -100,15 +100,15 @@
    },
    "seconds": {
     "changed_only": {
-     "median": 1.1128,
-     "min": 1.0966,
-     "max": 1.1135,
+     "median": 1.1067,
+     "min": 1.0992,
+     "max": 1.1155,
      "n": 3
     },
     "full_grid": {
-     "median": 1.5094,
-     "min": 1.5008,
-     "max": 1.5299,
+     "median": 1.5097,
+     "min": 1.5017,
+     "max": 1.5372,
      "n": 3
     }
    },
@@ -123,27 +123,27 @@
    "median_events_in_window": 15.0,
    "milliseconds": {
     "online": {
-     "p50": 0.0065,
-     "p95": 0.0102,
-     "p99": 0.0163,
+     "p50": 0.0066,
+     "p95": 0.0099,
+     "p99": 0.0159,
      "n": 5000
     },
     "raw_sqlite": {
-     "p50": 0.0234,
-     "p95": 0.0323,
-     "p99": 0.0392,
+     "p50": 0.023,
+     "p95": 0.0311,
+     "p99": 0.036,
      "n": 5000
     },
     "duckdb": {
-     "p50": 2.1376,
-     "p95": 2.4997,
-     "p99": 2.6661,
+     "p50": 2.2232,
+     "p95": 2.7458,
+     "p99": 2.9241,
      "n": 200
     },
     "serve_and_log": {
-     "p50": 0.0161,
-     "p95": 0.0201,
-     "p99": 0.0261,
+     "p50": 0.0162,
+     "p95": 0.019,
+     "p99": 0.0239,
      "n": 5000
     }
    }
@@ -152,27 +152,27 @@
    "median_events_in_window": 225.0,
    "milliseconds": {
     "online": {
-     "p50": 0.0069,
-     "p95": 0.0109,
-     "p99": 0.015,
+     "p50": 0.007,
+     "p95": 0.011,
+     "p99": 0.0156,
      "n": 5000
     },
     "raw_sqlite": {
-     "p50": 0.1345,
-     "p95": 0.149,
-     "p99": 0.1577,
+     "p50": 0.134,
+     "p95": 0.1477,
+     "p99": 0.1551,
      "n": 5000
     },
     "duckdb": {
-     "p50": 1.7991,
-     "p95": 2.4026,
-     "p99": 2.6145,
+     "p50": 1.9825,
+     "p95": 2.6257,
+     "p99": 2.9139,
      "n": 200
     },
     "serve_and_log": {
      "p50": 0.0163,
-     "p95": 0.02,
-     "p99": 0.0255,
+     "p95": 0.0192,
+     "p99": 0.0235,
      "n": 5000
     }
    }
@@ -181,18 +181,18 @@
  "runs": {
   "changed_only": {
    "seconds": {
-    "median": 0.0161,
-    "min": 0.0153,
-    "max": 0.0174,
+    "median": 0.0167,
+    "min": 0.015,
+    "max": 0.0191,
     "n": 7
    },
    "median_entities": 869.0
   },
   "everything": {
    "seconds": {
-    "median": 0.0292,
-    "min": 0.0283,
-    "max": 0.0294,
+    "median": 0.0296,
+    "min": 0.0275,
+    "max": 0.0298,
     "n": 7
    },
    "median_entities": 5000.0

@@ -1,0 +1,122 @@
+{
+ "clean_copy_passes": true,
+ "planted": 23,
+ "caught": 22,
+ "bugs": [
+  {
+   "bug": "arrival time is ignored",
+   "caught": true,
+   "by": "test_every_answer_matches_a_scan_of_all_events"
+  },
+  {
+   "bug": "an event that arrives in the same second counts",
+   "caught": true,
+   "by": "test_every_answer_matches_a_scan_of_all_events"
+  },
+  {
+   "bug": "an event that happens in the same second counts",
+   "caught": true,
+   "by": "test_every_answer_matches_a_scan_of_all_events"
+  },
+  {
+   "bug": "the window is one second short",
+   "caught": true,
+   "by": "test_every_answer_matches_a_scan_of_all_events"
+  },
+  {
+   "bug": "the longest window is one second short",
+   "caught": true,
+   "by": "test_every_answer_matches_a_scan_of_all_events"
+  },
+  {
+   "bug": "only one block of time is searched",
+   "caught": true,
+   "by": "test_every_answer_matches_a_scan_of_all_events"
+  },
+  {
+   "bug": "ties in 'last' are broken by the first arrival",
+   "caught": true,
+   "by": "test_every_answer_matches_a_scan_of_all_events"
+  },
+  {
+   "bug": "'last' means last to arrive",
+   "caught": true,
+   "by": "test_every_answer_matches_a_scan_of_all_events"
+  },
+  {
+   "bug": "events leaving a window do not trigger an update",
+   "caught": true,
+   "by": "test_served_values_match_the_promise"
+  },
+  {
+   "bug": "late events do not trigger an update",
+   "caught": true,
+   "by": "test_served_values_match_the_promise"
+  },
+  {
+   "bug": "events in the second of the last cutoff are missed",
+   "caught": true,
+   "by": "test_a_backfill_equals_live_runs_whenever_it_is_done"
+  },
+  {
+   "bug": "events that never counted still cause rows",
+   "caught": true,
+   "by": "test_a_backfill_equals_live_runs_whenever_it_is_done"
+  },
+  {
+   "bug": "a run is visible in the second it is published",
+   "caught": true,
+   "by": "test_reads_in_the_second_of_a_publish_agree"
+  },
+  {
+   "bug": "the time to live is ignored",
+   "caught": true,
+   "by": "test_served_values_match_the_promise"
+  },
+  {
+   "bug": "the time to live ends one second early",
+   "caught": true,
+   "by": "test_served_values_match_the_promise"
+  },
+  {
+   "bug": "the previous row is not kept",
+   "caught": true,
+   "by": "test_reads_in_the_second_of_a_publish_agree"
+  },
+  {
+   "bug": "a run is published row by row",
+   "caught": false,
+   "by": ""
+  },
+  {
+   "bug": "a slow job may overwrite a newer run",
+   "caught": true,
+   "by": "test_two_jobs_at_once_cannot_overwrite_each_other"
+  },
+  {
+   "bug": "the store's clock may go back",
+   "caught": true,
+   "by": "test_the_clock_cannot_go_back"
+  },
+  {
+   "bug": "a definition may change without a new version",
+   "caught": true,
+   "by": "test_a_changed_definition_needs_a_new_version"
+  },
+  {
+   "bug": "offline picks a run published in the same second",
+   "caught": true,
+   "by": "test_served_values_match_the_promise"
+  },
+  {
+   "bug": "questions about the future are answered",
+   "caught": true,
+   "by": "test_the_future_cannot_be_asked_about"
+  },
+  {
+   "bug": "the same-day table ends at the start of the day",
+   "caught": true,
+   "by": "test_every_answer_matches_a_scan_of_all_events"
+  }
+ ]
+}
