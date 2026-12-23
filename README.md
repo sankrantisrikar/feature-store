@@ -76,7 +76,7 @@ The timings come from a shared laptop with other work running. Methods and detai
 
 ## What was tested
 
-72 automated tests. The main ones compare the store with a deliberately slow version that looks at every event for every row, on hundreds of random histories full of ties, exact window edges, late and out-of-order events.
+64 automated tests. The main ones compare the store with a deliberately slow version that looks at every event for every row, on hundreds of random histories full of ties, exact window edges, late and out-of-order events.
 
 | Attempt to break it | Result |
 |---|---|
