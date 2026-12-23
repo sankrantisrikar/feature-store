@@ -174,6 +174,8 @@ body.guided { padding-bottom: 20rem; }
   .swipe { display: block; }
   th, td { padding: .45rem .5rem; }
   td:first-child, th:first-child { white-space: normal; min-width: 7.5rem; }
+  #now th, #now td { white-space: normal; }
+  #now td:first-child { min-width: 6rem; }
   .join { grid-template-columns: minmax(0, 1fr); gap: 0; }
   #guide { left: var(--s2); right: var(--s2); bottom: var(--s2); width: auto; padding: var(--s2) var(--s3); }
 }
