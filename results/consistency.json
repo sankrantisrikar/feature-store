@@ -1,0 +1,622 @@
+{
+ "about": {
+  "date": "2026-12-23T22:12:17+00:00",
+  "commit": "b350d44 plus uncommitted changes",
+  "machine": "Apple M4, 10 cores, Darwin 27.0.0",
+  "python": "3.13.5",
+  "duckdb": "2.0.1",
+  "numpy": "2.5.5",
+  "seconds": 133,
+  "load_average_before_and_after": [
+   3.0,
+   4.9
+  ]
+ },
+ "data": "synthetic",
+ "seeds": 3,
+ "days_replayed": 7,
+ "job_seconds": 20,
+ "mean_delay_hours": 4,
+ "settings": [
+  {
+   "late_share": 0.0,
+   "run_every_minutes": 15,
+   "compared": 25102,
+   "different": {
+    "served": 0,
+    "known": 13078,
+    "event_time": 13142
+   },
+   "rate": {
+    "served": 0.0,
+    "known": 0.521,
+    "event_time": 0.5235
+   },
+   "rate_per_seed": {
+    "served": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "known": [
+     0.5242,
+     0.5229,
+     0.5159
+    ],
+    "event_time": [
+     0.5267,
+     0.5256,
+     0.5183
+    ]
+   },
+   "per_seed": [
+    {
+     "compared": 8398,
+     "different": {
+      "served": 0,
+      "known": 4402,
+      "event_time": 4423
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 1795,
+       "kitchen": 2607
+      },
+      "event_time": {
+       "courier": 1804,
+       "kitchen": 2619
+      }
+     }
+    },
+    {
+     "compared": 8386,
+     "different": {
+      "served": 0,
+      "known": 4385,
+      "event_time": 4408
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 1811,
+       "kitchen": 2574
+      },
+      "event_time": {
+       "courier": 1816,
+       "kitchen": 2592
+      }
+     }
+    },
+    {
+     "compared": 8318,
+     "different": {
+      "served": 0,
+      "known": 4291,
+      "event_time": 4311
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 1751,
+       "kitchen": 2540
+      },
+      "event_time": {
+       "courier": 1759,
+       "kitchen": 2552
+      }
+     }
+    }
+   ]
+  },
+  {
+   "late_share": 0.05,
+   "run_every_minutes": 15,
+   "compared": 25102,
+   "different": {
+    "served": 0,
+    "known": 12975,
+    "event_time": 15481
+   },
+   "rate": {
+    "served": 0.0,
+    "known": 0.5169,
+    "event_time": 0.6167
+   },
+   "rate_per_seed": {
+    "served": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "known": [
+     0.5214,
+     0.5181,
+     0.5111
+    ],
+    "event_time": [
+     0.6157,
+     0.6147,
+     0.6197
+    ]
+   },
+   "per_seed": [
+    {
+     "compared": 8398,
+     "different": {
+      "served": 0,
+      "known": 4379,
+      "event_time": 5171
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 1787,
+       "kitchen": 2592
+      },
+      "event_time": {
+       "courier": 2135,
+       "kitchen": 3036
+      }
+     }
+    },
+    {
+     "compared": 8386,
+     "different": {
+      "served": 0,
+      "known": 4345,
+      "event_time": 5155
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 1792,
+       "kitchen": 2553
+      },
+      "event_time": {
+       "courier": 2138,
+       "kitchen": 3017
+      }
+     }
+    },
+    {
+     "compared": 8318,
+     "different": {
+      "served": 0,
+      "known": 4251,
+      "event_time": 5155
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 1735,
+       "kitchen": 2516
+      },
+      "event_time": {
+       "courier": 2109,
+       "kitchen": 3046
+      }
+     }
+    }
+   ]
+  },
+  {
+   "late_share": 0.15,
+   "run_every_minutes": 5,
+   "compared": 25102,
+   "different": {
+    "served": 0,
+    "known": 6661,
+    "event_time": 15883
+   },
+   "rate": {
+    "served": 0.0,
+    "known": 0.2654,
+    "event_time": 0.6327
+   },
+   "rate_per_seed": {
+    "served": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "known": [
+     0.2664,
+     0.2708,
+     0.2588
+    ],
+    "event_time": [
+     0.6261,
+     0.6318,
+     0.6404
+    ]
+   },
+   "per_seed": [
+    {
+     "compared": 8398,
+     "different": {
+      "served": 0,
+      "known": 2237,
+      "event_time": 5258
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 831,
+       "kitchen": 1406
+      },
+      "event_time": {
+       "courier": 2059,
+       "kitchen": 3199
+      }
+     }
+    },
+    {
+     "compared": 8386,
+     "different": {
+      "served": 0,
+      "known": 2271,
+      "event_time": 5298
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 836,
+       "kitchen": 1435
+      },
+      "event_time": {
+       "courier": 2092,
+       "kitchen": 3206
+      }
+     }
+    },
+    {
+     "compared": 8318,
+     "different": {
+      "served": 0,
+      "known": 2153,
+      "event_time": 5327
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 809,
+       "kitchen": 1344
+      },
+      "event_time": {
+       "courier": 2081,
+       "kitchen": 3246
+      }
+     }
+    }
+   ]
+  },
+  {
+   "late_share": 0.15,
+   "run_every_minutes": 15,
+   "compared": 25102,
+   "different": {
+    "served": 0,
+    "known": 12772,
+    "event_time": 18392
+   },
+   "rate": {
+    "served": 0.0,
+    "known": 0.5088,
+    "event_time": 0.7327
+   },
+   "rate_per_seed": {
+    "served": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "known": [
+     0.5131,
+     0.5101,
+     0.5031
+    ],
+    "event_time": [
+     0.7266,
+     0.7373,
+     0.7342
+    ]
+   },
+   "per_seed": [
+    {
+     "compared": 8398,
+     "different": {
+      "served": 0,
+      "known": 4309,
+      "event_time": 6102
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 1751,
+       "kitchen": 2558
+      },
+      "event_time": {
+       "courier": 2593,
+       "kitchen": 3509
+      }
+     }
+    },
+    {
+     "compared": 8386,
+     "different": {
+      "served": 0,
+      "known": 4278,
+      "event_time": 6183
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 1754,
+       "kitchen": 2524
+      },
+      "event_time": {
+       "courier": 2650,
+       "kitchen": 3533
+      }
+     }
+    },
+    {
+     "compared": 8318,
+     "different": {
+      "served": 0,
+      "known": 4185,
+      "event_time": 6107
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 1704,
+       "kitchen": 2481
+      },
+      "event_time": {
+       "courier": 2577,
+       "kitchen": 3530
+      }
+     }
+    }
+   ]
+  },
+  {
+   "late_share": 0.15,
+   "run_every_minutes": 60,
+   "compared": 25102,
+   "different": {
+    "served": 0,
+    "known": 20354,
+    "event_time": 22143
+   },
+   "rate": {
+    "served": 0.0,
+    "known": 0.8109,
+    "event_time": 0.8821
+   },
+   "rate_per_seed": {
+    "served": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "known": [
+     0.8177,
+     0.8109,
+     0.8039
+    ],
+    "event_time": [
+     0.882,
+     0.884,
+     0.8804
+    ]
+   },
+   "per_seed": [
+    {
+     "compared": 8398,
+     "different": {
+      "served": 0,
+      "known": 6867,
+      "event_time": 7407
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 3212,
+       "kitchen": 3655
+      },
+      "event_time": {
+       "courier": 3498,
+       "kitchen": 3909
+      }
+     }
+    },
+    {
+     "compared": 8386,
+     "different": {
+      "served": 0,
+      "known": 6800,
+      "event_time": 7413
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 3165,
+       "kitchen": 3635
+      },
+      "event_time": {
+       "courier": 3500,
+       "kitchen": 3913
+      }
+     }
+    },
+    {
+     "compared": 8318,
+     "different": {
+      "served": 0,
+      "known": 6687,
+      "event_time": 7323
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 3158,
+       "kitchen": 3529
+      },
+      "event_time": {
+       "courier": 3454,
+       "kitchen": 3869
+      }
+     }
+    }
+   ]
+  },
+  {
+   "late_share": 0.3,
+   "run_every_minutes": 15,
+   "compared": 25102,
+   "different": {
+    "served": 0,
+    "known": 12416,
+    "event_time": 20630
+   },
+   "rate": {
+    "served": 0.0,
+    "known": 0.4946,
+    "event_time": 0.8218
+   },
+   "rate_per_seed": {
+    "served": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "known": [
+     0.5007,
+     0.4942,
+     0.4889
+    ],
+    "event_time": [
+     0.8196,
+     0.8251,
+     0.8209
+    ]
+   },
+   "per_seed": [
+    {
+     "compared": 8398,
+     "different": {
+      "served": 0,
+      "known": 4205,
+      "event_time": 6883
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 1721,
+       "kitchen": 2484
+      },
+      "event_time": {
+       "courier": 3089,
+       "kitchen": 3794
+      }
+     }
+    },
+    {
+     "compared": 8386,
+     "different": {
+      "served": 0,
+      "known": 4144,
+      "event_time": 6919
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 1685,
+       "kitchen": 2459
+      },
+      "event_time": {
+       "courier": 3129,
+       "kitchen": 3790
+      }
+     }
+    },
+    {
+     "compared": 8318,
+     "different": {
+      "served": 0,
+      "known": 4067,
+      "event_time": 6828
+     },
+     "by_view": {
+      "served": {
+       "courier": 0,
+       "kitchen": 0
+      },
+      "known": {
+       "courier": 1655,
+       "kitchen": 2412
+      },
+      "event_time": {
+       "courier": 3039,
+       "kitchen": 3789
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
