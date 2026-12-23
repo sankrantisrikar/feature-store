@@ -1,7 +1,7 @@
 {
  "clean_copy_passes": true,
  "planted": 23,
- "caught": 22,
+ "caught": 23,
  "bugs": [
   {
    "bug": "arrival time is ignored",
@@ -56,7 +56,7 @@
   {
    "bug": "events in the second of the last cutoff are missed",
    "caught": true,
-   "by": "test_a_backfill_equals_live_runs_whenever_it_is_done"
+   "by": "test_served_values_match_the_promise"
   },
   {
    "bug": "events that never counted still cause rows",
@@ -85,8 +85,8 @@
   },
   {
    "bug": "a run is published row by row",
-   "caught": false,
-   "by": ""
+   "caught": true,
+   "by": "test_a_crash_while_publishing_leaves_the_old_run"
   },
   {
    "bug": "a slow job may overwrite a newer run",

@@ -146,13 +146,13 @@ pass.
 | 'last' means last to arrive | yes | `test_every_answer_matches_a_scan_of_all_events` |
 | events leaving a window do not trigger an update | yes | `test_served_values_match_the_promise` |
 | late events do not trigger an update | yes | `test_served_values_match_the_promise` |
-| events in the second of the last cutoff are missed | yes | `test_a_backfill_equals_live_runs_whenever_it_is_done` |
+| events in the second of the last cutoff are missed | yes | `test_served_values_match_the_promise` |
 | events that never counted still cause rows | yes | `test_a_backfill_equals_live_runs_whenever_it_is_done` |
 | a run is visible in the second it is published | yes | `test_reads_in_the_second_of_a_publish_agree` |
 | the time to live is ignored | yes | `test_served_values_match_the_promise` |
 | the time to live ends one second early | yes | `test_served_values_match_the_promise` |
 | the previous row is not kept | yes | `test_reads_in_the_second_of_a_publish_agree` |
-| a run is published row by row | **no** |  |
+| a run is published row by row | yes | `test_a_crash_while_publishing_leaves_the_old_run` |
 | a slow job may overwrite a newer run | yes | `test_two_jobs_at_once_cannot_overwrite_each_other` |
 | the store's clock may go back | yes | `test_the_clock_cannot_go_back` |
 | a definition may change without a new version | yes | `test_a_changed_definition_needs_a_new_version` |
