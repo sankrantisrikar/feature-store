@@ -18,7 +18,8 @@ COURIERS = ["ana", "bo", "nobody"]
 # Whole hours make ties, exact window edges and midnights common. One second either side finds off-by-one mistakes.
 moments = st.builds(lambda hour, nudge: max(hour * HOUR + nudge, 0),
                     st.integers(0, 60), st.sampled_from([0, 0, 0, -1, 1]))
-delays = st.sampled_from([0, 0, 1, HOUR, 5 * HOUR, 24 * HOUR, 30 * HOUR, -HOUR])  # negative: the phone's clock is ahead
+# 2 and 7 hours differ from every window; otherwise an event leaving one window hides a missed arrival.
+delays = st.sampled_from([0, 0, 1, HOUR, 2 * HOUR, 5 * HOUR, 7 * HOUR, 24 * HOUR, 30 * HOUR, -HOUR])  # -1: clock ahead
 
 
 @st.composite

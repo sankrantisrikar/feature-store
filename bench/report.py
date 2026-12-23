@@ -80,7 +80,7 @@ def reads_table() -> str:
 
 
 def seconds(t: dict, unit: float = 1, digits: int = 2) -> str:
-    return f"{number(t['median'] * unit, digits)} ({number(t['min'] * unit, digits)} to {number(t['max'] * unit, digits)})"
+    return with_range([t[k] * unit for k in ("median", "min", "max")], lambda value: number(value, digits))
 
 
 def work_table() -> str:

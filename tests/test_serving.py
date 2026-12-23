@@ -53,9 +53,10 @@ def everyone(run, view=VIEW):
 @settings(max_examples=250, deadline=None)
 @given(event_logs(), schedules(), st.lists(st.tuples(st.sampled_from(COURIERS), moments), max_size=15))
 def test_served_values_match_the_promise(events, runs, reads):
+    published = [(p, c) for c, p in runs]
+    reads = reads + [(courier, p + 1) for p, _ in published for courier in COURIERS]  # each run, as soon as it is out
     store = new_store()
     seen, _ = replay(store, events, runs, reads)
-    published = [(p, c) for c, p in runs]
     for courier, now, got in seen:
         assert got.status in STATUSES
         assert got.values == served(VIEW, events, published, courier, now)
