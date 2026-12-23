@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-mode" content="replay">
+<title>Feature Store: what was known, and when</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="loading">
+<div class="replay-notice" id="replay-notice">Recorded replay: saved answers.</div>
+<header>
+  <div>
+    <h1>Feature Store</h1>
+    <p>A model may only learn from what was known at the time. See which events that rules out, one training row at a time.</p>
+  </div>
+  <button id="guide-start" class="primary" type="button" disabled>Guided demo</button>
+</header>
+
+<main>
+  <p id="problem" role="alert" hidden></p>
+
+  <section id="moment" aria-label="One training row">
+    <div id="controls">
+      <label>Courier <select id="courier"></select></label>
+      <label id="slider">Training moment <input id="order" type="range" min="0" step="1" value="0"></label>
+      <p id="row" aria-live="polite"></p>
+    </div>
+    <div id="view">
+      <figure>
+        <svg id="chart" role="img" aria-labelledby="chart-says"></svg>
+        <p id="tip" hidden></p>
+        <figcaption>
+          <span id="chart-says" class="unseen"></span>
+          <span class="key"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5" class="dot in"/></svg>on time, counted</span>
+          <span class="key"><svg width="16" height="16" aria-hidden="true"><path d="M8 2l6 11H2z" class="dot in"/></svg>late, counted</span>
+          <span class="key"><svg width="16" height="16" aria-hidden="true"><path d="M8 2l6 11H2z" class="dot leak"/></svg>counted, but not known yet</span>
+          <span class="key"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5" class="dot out"/></svg>not counted</span>
+        </figcaption>
+      </figure>
+      <div>
+        <h2 id="question">Share of this courier's orders that were late, last 24 hours</h2>
+        <div id="answers" role="radiogroup" aria-labelledby="question"></div>
+      </div>
+    </div>
+    <h3>All four features of this row</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="All features of this training row"><table id="features"></table></div>
+    <p class="note swipe">Swipe the table sideways for more columns.</p>
+    <details><summary>Show the deliveries as a table</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Deliveries of this courier"><table id="events"></table></div>
+    </details>
+  </section>
+
+  <section id="live" class="panel">
+    <h2>What the model reads now</h2>
+    <p id="live-about">A delivery turns up late, the next run publishes it, and two mistakes are tried. Take the four steps in order.</p>
+    <div id="live-parts">
+      <div><ol id="actions"></ol><button id="again" type="button">Start over</button></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Values now"><table id="now"></table>
+        <p class="note" id="now-note"></p></div>
+    </div>
+  </section>
+
+  <section id="results" class="panel">
+    <h2>What the wrong join costs</h2>
+    <p id="leak-text"></p>
+    <div id="leak"></div>
+    <p class="note" id="leak-note"></p>
+    <h3>Did serving and training agree?</h3>
+    <p id="agree-text"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Differences between served and offline values"><table id="agree"></table></div>
+    <p class="note swipe">Swipe the table sideways for more columns.</p>
+  </section>
+</main>
+
+<aside id="guide" aria-label="Guided demo" hidden>
+  <p id="guide-count"></p>
+  <h2 id="guide-title" tabindex="-1"></h2>
+  <p id="guide-text"></p>
+  <div class="buttons">
+    <button id="guide-next" class="primary" type="button"></button>
+    <button id="guide-close" type="button">Close</button>
+  </div>
+</aside>
+<footer><p>All couriers, orders and times are invented. The results come from invented data too: how big each effect is would differ elsewhere.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>

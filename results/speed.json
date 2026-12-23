@@ -1,0 +1,201 @@
+{
+ "about": {
+  "date": "2026-12-23T22:32:10+00:00",
+  "commit": "04a1132",
+  "machine": "Apple M4, 10 cores, Darwin 27.0.0",
+  "python": "3.13.5",
+  "duckdb": "2.0.1",
+  "numpy": "2.5.5",
+  "seconds": 26,
+  "load_average_before_and_after": [
+   3.6,
+   3.6
+  ]
+ },
+ "data": "synthetic",
+ "events": 1008000,
+ "days": 90,
+ "couriers": 5000,
+ "kitchens": 50,
+ "load_seconds": 1.02,
+ "training": {
+  "courier": {
+   "rows": 100000,
+   "seconds": {
+    "this_store": {
+     "median": 0.1358,
+     "min": 0.135,
+     "max": 0.1405,
+     "n": 3
+    },
+    "plain_join": {
+     "median": 0.1598,
+     "min": 0.1597,
+     "max": 0.1644,
+     "n": 3
+    }
+   },
+   "scan_every_event": {
+    "rows": 20,
+    "features": 1,
+    "seconds": 0.47,
+    "seconds_per_row": 0.0234
+   }
+  },
+  "kitchen": {
+   "rows": 100000,
+   "seconds": {
+    "this_store": {
+     "median": 0.3953,
+     "min": 0.3933,
+     "max": 0.4071,
+     "n": 3
+    },
+    "plain_join": {
+     "median": 1.4723,
+     "min": 1.4713,
+     "max": 1.4777,
+     "n": 3
+    }
+   },
+   "scan_every_event": {
+    "rows": 20,
+    "features": 1,
+    "seconds": 0.52,
+    "seconds_per_row": 0.0261
+   }
+  }
+ },
+ "backfill": {
+  "7 days": {
+   "cutoffs": 168,
+   "rows": {
+    "changed_only": 222991,
+    "full_grid": 840000
+   },
+   "seconds": {
+    "changed_only": {
+     "median": 0.3579,
+     "min": 0.3517,
+     "max": 0.3601,
+     "n": 3
+    },
+    "full_grid": {
+     "median": 0.3971,
+     "min": 0.3906,
+     "max": 0.3971,
+     "n": 3
+    }
+   },
+   "megabytes": {
+    "changed_only": 2.1,
+    "full_grid": 5.5
+   }
+  },
+  "30 days": {
+   "cutoffs": 720,
+   "rows": {
+    "changed_only": 939870,
+    "full_grid": 3600000
+   },
+   "seconds": {
+    "changed_only": {
+     "median": 1.1067,
+     "min": 1.0992,
+     "max": 1.1155,
+     "n": 3
+    },
+    "full_grid": {
+     "median": 1.5097,
+     "min": 1.5017,
+     "max": 1.5372,
+     "n": 3
+    }
+   },
+   "megabytes": {
+    "changed_only": 9.0,
+    "full_grid": 22.8
+   }
+  }
+ },
+ "reads": {
+  "courier": {
+   "median_events_in_window": 15.0,
+   "milliseconds": {
+    "online": {
+     "p50": 0.0066,
+     "p95": 0.0099,
+     "p99": 0.0159,
+     "n": 5000
+    },
+    "raw_sqlite": {
+     "p50": 0.023,
+     "p95": 0.0311,
+     "p99": 0.036,
+     "n": 5000
+    },
+    "duckdb": {
+     "p50": 2.2232,
+     "p95": 2.7458,
+     "p99": 2.9241,
+     "n": 200
+    },
+    "serve_and_log": {
+     "p50": 0.0162,
+     "p95": 0.019,
+     "p99": 0.0239,
+     "n": 5000
+    }
+   }
+  },
+  "kitchen": {
+   "median_events_in_window": 225.0,
+   "milliseconds": {
+    "online": {
+     "p50": 0.007,
+     "p95": 0.011,
+     "p99": 0.0156,
+     "n": 5000
+    },
+    "raw_sqlite": {
+     "p50": 0.134,
+     "p95": 0.1477,
+     "p99": 0.1551,
+     "n": 5000
+    },
+    "duckdb": {
+     "p50": 1.9825,
+     "p95": 2.6257,
+     "p99": 2.9139,
+     "n": 200
+    },
+    "serve_and_log": {
+     "p50": 0.0163,
+     "p95": 0.0192,
+     "p99": 0.0235,
+     "n": 5000
+    }
+   }
+  }
+ },
+ "runs": {
+  "changed_only": {
+   "seconds": {
+    "median": 0.0167,
+    "min": 0.015,
+    "max": 0.0191,
+    "n": 7
+   },
+   "median_entities": 869.0
+  },
+  "everything": {
+   "seconds": {
+    "median": 0.0296,
+    "min": 0.0275,
+    "max": 0.0298,
+    "n": 7
+   },
+   "median_entities": 5000.0
+  }
+ }
+}
