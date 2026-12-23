@@ -98,3 +98,29 @@ sparse backfill against a full grid; the training join against a plain SQL join 
 
 Distributed storage, many writers, features computed from the request itself, deleting or correcting an event, access
 control. General bitemporal queries are the subject of the related Bitemporal Engine project.
+
+---
+
+# Changes made after the first results
+
+| Change | Why |
+|---|---|
+| An event that arrives after its window has passed no longer marks the entity as changed | The property test found that a backfill done later wrote extra rows, which a live run would not have. The values were right, but the rows depended on when the backfill ran |
+| The leak table compares each claim with served values on the *same* holdout orders | Two different weeks are not equally hard. Comparing the claim with the later weeks mixed that in |
+| The serving test uses delays that match no window, and reads after every run | A planted bug passed it by coincidence. See the end of [benchmarks.md](benchmarks.md) |
+
+No setting of the invented data, the model or the joins was changed after seeing a result.
+
+## Smaller choices
+
+- **The online store keeps two rows per entity.** Within the second of a publish, a read must give the same answer as the
+  offline store. Keeping the previous row makes a read depend only on its time.
+- **Serving moves the store's clock.** Otherwise a run could later be published with a time before a read that did not see it.
+- **A re-sent event is ignored by its id,** even if its content differs. Corrections are out of scope.
+- **The backfill is not needed for correct training rows,** since any moment can be asked directly. It is for reading the same
+  history many times, or for a version that never ran live.
+- **The demo's courier** is the one with the most deliveries reported over an hour late, and the first order shown is the first
+  one of the day where all four answers differ. Both are chosen to make the difference visible, not to be typical.
+- **The demo page never computes a feature.** It colours the dots; a browser test checks that they add up to the store's value
+  for every order, courier and answer.
+- **Dependencies:** DuckDB and NumPy to run. The logistic regression is written out, about 20 lines, to avoid a third.
